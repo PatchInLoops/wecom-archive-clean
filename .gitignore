@@ -1,0 +1,25 @@
+# Keep local runtime data out of version control. Release uses a separate allowlist.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/bug_report.yml
+!/.github/ISSUE_TEMPLATE/feature_request.yml
+!/.github/workflows/
+!/.github/workflows/test.yml
+!/tools/
+!/tools/package.py
+!/wecom-archive-clean/
+!/wecom-archive-clean/SKILL.md
+!/wecom-archive-clean/LICENSE
+!/wecom-archive-clean/agents/
+!/wecom-archive-clean/agents/openai.yaml
+!/wecom-archive-clean/references/
+!/wecom-archive-clean/references/*.md
+!/wecom-archive-clean/scripts/
+!/wecom-archive-clean/scripts/*.py

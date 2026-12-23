@@ -1,0 +1,53 @@
+name: 报告问题
+description: 用虚构样例描述接入、收件或清洗异常
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开讨论区。** 请先搜索已有问题。请勿上传聊天、附件、截图、日志、配置、数据库或密钥。标题和正文都不要包含人名、企业或会话 ID、路径、IP 和任何敏感标识。涉及泄密或安全漏洞时，请使用项目维护者提供的私密渠道。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 版本、环境和出错阶段
+      description: |
+        在技能目录运行 `python3 -B scripts/feedback.py --stage doctor --code PROFILE`，替换成你遇到的阶段和代号。用 `--help` 查看选项，陌生代号用 `OTHER`。该命令仅本地预览，检查后手动复制摘要。不要粘贴 doctor 或其他命令的完整输出。
+        若脚本无法启动，请手填技能版本、系统大类、CPU 架构、Python 版本和出错阶段。
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 在哪里遇到问题
+      options:
+        - 安装或首次准备
+        - 虚构数据演示
+        - 直连采集
+        - 已有快照收件
+        - 清洗与复核
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 请按操作顺序说明。只用虚构数据和通用描述，无法离线复现时直接说明。
+      placeholder: 先运行离线演示，再对同一份虚构快照连续同步两次。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期和实际结果
+      description: 请描述差别、出现频率和是否影响继续运行。勿附真实资料。
+      placeholder: 预期第二次没有新增，实际仍显示有新增。每次重试都一样。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前检查
+      options:
+        - label: 我已检查标题和全文，未包含真实业务数据、凭据、可识别信息或附件。
+          required: true

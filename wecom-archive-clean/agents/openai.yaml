@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业微信采集与清洗（第三方）"
+  short_description: "第三方 Skill，核对整页解密与入库授权，采集官方存档或清洗获准快照"
+  default_prompt: "请用 $wecom-archive-clean 先核实采集主机整页解密与入库授权，均获准再直连建库和清洗，否则仅处理已获准的隔离快照或离线演示，不在聊天中索取密钥。"

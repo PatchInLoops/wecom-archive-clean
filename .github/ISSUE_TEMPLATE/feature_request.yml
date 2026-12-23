@@ -1,0 +1,35 @@
+name: 提出改进建议
+description: 描述希望解决的使用问题和验收办法
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开讨论区。** 请先搜索已有建议。只使用虚构例子，不要公开真实企业或会话标识、人名、聊天、附件、截图、日志、配置、数据库、凭据、路径或 IP。
+  - type: textarea
+    id: need
+    attributes:
+      label: 哪个步骤遇到了什么困难
+      description: 请简述使用场景、目前的做法和遇到的限制。
+      placeholder: 初次接入时我只知道测试群的名称，无法确认选对了群。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 期望怎样改进
+      description: 说明希望 Codex 自动完成哪些工作，哪些需要管理员确认。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎样用虚构数据验证
+      description: 可选。给出一组简化的虚构输入和期望看到的结果。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前检查
+      options:
+        - label: 我已检查标题和全文，未包含真实业务数据、凭据、可识别信息或附件。
+          required: true

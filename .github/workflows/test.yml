@@ -1,0 +1,24 @@
+name: Offline tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s wecom-archive-clean/scripts
+      - run: python3 -B wecom-archive-clean/scripts/start.py demo
+      - run: python3 -B wecom-archive-clean/scripts/feedback.py --stage demo
+      - name: Build and smoke-test the distributed ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/package.py --out "$RUNNER_TEMP/packages"
+          cd "$RUNNER_TEMP/packages"
+          unzip -q wecom-archive-clean-v*.zip
+          python3 -B -m unittest discover -s wecom-archive-clean/scripts
+          python3 -B wecom-archive-clean/scripts/start.py demo
