@@ -24,7 +24,7 @@ class FeedbackPreview(unittest.TestCase):
     def test_defaults_and_help(self):
         rc, out, err = self.preview()
         self.assertEqual((rc, err), (0, ''))
-        self.assertIn('wecom-archive-clean 0.3.0-beta.4', out)
+        self.assertIn('wecom-archive-clean 0.3.0-beta.5', out)
         self.assertIn('Python ' + '.'.join(map(str, sys.version_info[:3])), out)
         self.assertIn('阶段 other', out)
         self.assertNotIn('错误代号', out)

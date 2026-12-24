@@ -2,7 +2,7 @@
 import os
 import sys
 
-VERSION = '0.3.0-beta.4'
+VERSION = '0.3.0-beta.5'
 STAGES = 'install demo init doctor sdk keygen run sync clean review other'.split()
 # Do not accept arbitrary identifiers, numeric suffixes, messages, paths, or logs.
 CODES = frozenset("""

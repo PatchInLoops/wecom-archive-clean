@@ -1,6 +1,8 @@
 # 企业微信会话存档采集与清洗
 
-**wecom-archive-clean · v0.3.0-beta.4 · 公开测试版**
+**wecom-archive-clean · v0.3.0-beta.5 · 公开测试版**
+
+[下载独立技能 ZIP](https://github.com/PatchInLoops/wecom-archive-clean/releases/download/v0.3.0-beta.5/wecom-archive-clean-v0.3.0-beta.5.zip) · [预发布说明与校验文件](https://github.com/PatchInLoops/wecom-archive-clean/releases/tag/v0.3.0-beta.5)
 
 这是 PatchInLoops 独立开发的第三方项目，由本项目维护者提供支持。本项目使用企业微信提供的会话存档接口和 SDK，与企业微信、腾讯及 OpenAI 均无官方隶属或背书关系。
 
@@ -28,15 +30,22 @@
 
 ## 先试一分钟
 
-需要 Python 3.9 或更高版本。以下两条命令只使用合成数据和标准库，生成密钥的测试在有系统 OpenSSL 时使用一次性临时密钥。
+需要 Python 3.9 或更高版本。以下命令只使用合成数据和标准库，生成密钥的测试在有系统 OpenSSL 时使用一次性临时密钥。
 
 ```sh
 cd wecom-archive-clean
 python3 -B scripts/start.py demo
+python3 -B scripts/evidence.py demo
 python3 -B -m unittest discover -s scripts
 ```
 
 预期结果包括 `connected=false`，一份文件关联两个位置，旧件补到后 `received=2`，一条原消息变为 `withdrawn`，原批次重放 `replay={}`。第二个独立工作区的 `independent_receiver` 应显示首次 3 条和重放复制 0 个文件。想保留样例继续试用，见[演示快照](wecom-archive-clean/references/cleaning.md)。
+
+## 复核订单表和物流回号
+
+`evidence.py demo` 只使用虚构回号。示例中三个出现位置对应两个不同号码，均保留待核。复核真实消息时，企业须在现有授权进程里调用[按需提取](wecom-archive-clean/references/cleaning.md#按需提取表格行和物流回号)，传入当前世代、记录键、版本和权限检查。未接入权限服务时不能打开实际记录。
+
+这个可选步骤从小型 XLSX 读取候选行，从明确标识的运单列和纯文本收集回号。只在内存中返回分开的私有代号、计数和待核提示。请用原件查证对应关系与实际承运，切勿按行序配单。图片、PDF、转发件和复杂表格需另行核验。默认同步流程和队列格式保持不变。
 
 ## 接入真实企业
 

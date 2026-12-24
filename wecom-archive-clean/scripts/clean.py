@@ -337,6 +337,11 @@ def _guard(stack, config, snapshot, state, *, reading, managed=False):
 
 def read_for_review(config, snapshot, state, generation, key, version, permits):
     """Enterprise-side single-record view. No logging, transport, or file output."""
+    return _controlled(config, snapshot, state, generation, key, version, permits)
+
+
+def _controlled(config, snapshot, state, generation, key, version, permits, project=None):
+    """Keep optional evidence extraction inside the original review lock and gates."""
     config, snapshot, state = (Path(p).absolute() for p in (config,snapshot,state))
     require(not state.is_symlink(), 'STATE_BUSY')
     with exclusive(state/'.writing', 'STATE_BUSY', reader=True), ExitStack() as locks:
@@ -345,6 +350,9 @@ def read_for_review(config, snapshot, state, generation, key, version, permits):
         binding=profile(cfg)
         require(permits(cfg['corp'],cfg['scope'],generation,key) is True, 'ACCESS_DENIED')
         result = _read_locked(cfg, binding, snapshot, state, generation, key, version, anchor)
+        if project is not None:
+            result = project(cfg, snapshot, result)
+            require(permits(cfg['corp'],cfg['scope'],generation,key) is True, 'ACCESS_DENIED')
         require(profile(parse(config.read_bytes())) == binding and
                 parse((snapshot/'current.json').read_bytes())['generation'] == generation, 'STALE_REVIEW')
         return result

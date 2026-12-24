@@ -6,14 +6,14 @@ from pathlib import Path
 import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-VERSION = '0.3.0-beta.4'
+VERSION = '0.3.0-beta.5'
 NAME = 'wecom-archive-clean'
 # Pin the MIT grant and attribution, tolerating whitespace differences across checkouts.
 LICENSE_SHA256 = '9c76cecc0eb0c6ea93631e64e1ed25f8919b9c083fa93828fe0b04892c6938e7'
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = """
-archive bridge clean context_signals demo feedback locks official receive sdk_bundle setup_host start wecom_parts
-test_acceptance test_bridge test_context_signals test_diagnostics test_export_recall test_refresh test_feedback test_first_run test_locks test_occurrences test_official test_pipeline test_receive test_revisions test_sdk_bundle test_start
+archive bridge clean context_signals demo evidence feedback locks official receive sdk_bundle setup_host start wecom_parts
+test_acceptance test_bridge test_context_signals test_diagnostics test_evidence test_export_recall test_refresh test_feedback test_first_run test_locks test_occurrences test_official test_pipeline test_receive test_revisions test_sdk_bundle test_start
 """.split()
 SKILL = {'LICENSE', 'SKILL.md', 'agents/openai.yaml', 'references/cleaning.md', 'references/connector.md',
          'references/live.md'} | {'scripts/' + s + '.py' for s in SCRIPTS}
